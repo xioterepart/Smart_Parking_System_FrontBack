@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Parking - Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Smart Parking</h1>
+    <p>Browse parkings, view slots, and create reservations.</p>
+  </header>
+
+  <main>
+    <section class="controls">
+      <label for="parkingSelect">Parking:</label>
+      <select id="parkingSelect"></select>
+
+      <label for="userInput">User:</label>
+      <input id="userInput" type="text" placeholder="e.g. alice" />
+
+      <button id="refreshBtn">Refresh Slots</button>
+    </section>
+
+    <section class="controls">
+      <strong>Add Parking</strong>
+      <input id="newParkingName" type="text" placeholder="Name" />
+      <input id="newParkingAddress" type="text" placeholder="Address" />
+      <input id="newParkingCapacity" type="number" placeholder="Capacity" />
+      <button id="addParkingBtn">Add Parking</button>
+    </section>
+
+    <section class="controls">
+      <strong>Add Slot</strong>
+      <input id="newSlotLocation" type="text" placeholder="Location (e.g. C1)" />
+      <button id="addSlotBtn">Add Slot to Selected Parking</button>
+    </section>
+
+    <section>
+      <table id="slotsTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="notes">
+      <p>
+        Reservation service is expected on <code>http://localhost:8082</code>.
+        If you changed ports, update it in reservation-service or start with an override.
+      </p>
+      <p>
+        Parking service APIs:
+        <code>/api/parkings</code>, <code>/api/slots?parkingId=ID</code>, <code>/api/slots/{id}</code>.
+      </p>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
