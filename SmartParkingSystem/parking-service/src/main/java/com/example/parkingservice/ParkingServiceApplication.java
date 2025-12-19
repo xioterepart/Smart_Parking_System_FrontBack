@@ -1,5 +1,3 @@
-// parking-service/src/main/java/com/example/parkingservice/ParkingServiceApplication.java
-
 package com.example.parkingservice;
 
 import org.springframework.boot.CommandLineRunner;
@@ -18,6 +16,7 @@ public class ParkingServiceApplication {
     public static void main(String[] args) {
         SpringApplication.run(ParkingServiceApplication.class, args);
     }
+
     @Bean
     CommandLineRunner init(ParkingRepository parkingRepo, ParkingSlotRepository slotRepo){
         return args -> {
